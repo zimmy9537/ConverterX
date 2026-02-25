@@ -1,0 +1,16 @@
+[
+  {
+    "name": "allrounder",
+    "description": "Handles file uploads, job status updates, and other auxiliary tasks",
+    "timeout": 30,
+    "memory_size": 512,
+    "environment": ["INPUT_BUCKET", "JOBS_TABLE"]
+  },
+  {
+    "name": "processor",
+    "description": "PDF → Excel conversion",
+    "timeout": 900,
+    "memory_size": 1024,
+    "environment": ["OUTPUT_BUCKET", "JOBS_TABLE"]
+  }
+]

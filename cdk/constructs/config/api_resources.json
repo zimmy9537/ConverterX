@@ -1,0 +1,19 @@
+{
+    "backend_api_endpoints": {
+        "upload": [
+            {
+                "LAMBDA": "upload_handler",
+                "METHOD": "POST"
+            }
+        ],
+        "status": [
+            {
+                "LAMBDA": "upload_handler",
+                "METHOD": "GET",
+                "path_params": [
+                    "jobId"
+                ]
+            }
+        ]
+    }
+}
