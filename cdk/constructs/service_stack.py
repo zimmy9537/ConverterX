@@ -1,10 +1,10 @@
 from aws_cdk import App, Stack
-from constructs import Construct
-from constructs.s3 import S3Construct
-from constructs.dynamodb import DynamoDBConstruct
-from constructs.iam import IamConstruct
-from constructs.lambda_functions import LambdaConstruct
-from constructs.api_gateway import ApiGatewayConstruct
+from constructs import Construct  # This stays (it's the library)
+from .s3 import S3Construct      # Changed to .s3
+from .dynamodb import DynamoDBConstruct # Changed to .dynamodb
+from .iam import IamConstruct           # Changed to .iam
+from .lambda_functions import LambdaConstruct # Changed to .lambda_functions
+from .api_gateway import ApiGatewayConstruct  # Changed to .api_gateway
 from aws_cdk import Environment
 
 class ServiceStack(Stack):

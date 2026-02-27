@@ -5,7 +5,7 @@ from aws_cdk.aws_iam import IRole
 from aws_cdk.aws_s3 import IBucket
 from aws_cdk.aws_dynamodb import ITable
 from .helper import ConstructHelper
-from aws_cdk.aws_lambda import BundlingOptions
+from aws_cdk import BundlingOptions
 
 class LambdaConstruct(Construct):
     def __init__(self, scope: Construct, id: str, role: IRole, input_bucket: IBucket, output_bucket: IBucket, jobs_table: ITable) -> None:
