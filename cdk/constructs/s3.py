@@ -20,5 +20,3 @@ class S3Construct(Construct):
                 auto_delete_objects=b.get("auto_delete", False),
                 block_public_access=s3.BlockPublicAccess.BLOCK_ALL)
             self.buckets[b["name"]] = bucket
-        
-        print(self.buckets)

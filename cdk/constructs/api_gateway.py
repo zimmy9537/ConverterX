@@ -4,8 +4,8 @@ from aws_cdk.aws_lambda import IFunction
 from .helper import ConstructHelper
 
 class ApiGatewayConstruct(Construct):
-    def _init_(self, scope: Construct, id: str, upload_handler: IFunction) -> None:
-        super()._init_(scope, id)
+    def __init__(self, scope: Construct, id: str, upload_handler: IFunction) -> None:
+        super().__init__(scope, id)
         helper = ConstructHelper()
         api_cfg = helper.read_config("api_resources.json")
         
@@ -14,9 +14,8 @@ class ApiGatewayConstruct(Construct):
         
         for endpoint, routes in api_cfg["backend_api_endpoints"].items():
             for route in routes:
-                # Lambda integration
-                integration = apigw_int.LambdaProxyIntegration(
-                    handler=upload_handler if route["LAMBDA"] == "upload_handler" else upload_handler
+                integration = apigw_int.HttpLambdaIntegration(
+                    f"{endpoint}Int", upload_handler if route["LAMBDA"] == "upload_handler" else upload_handler
                 )
                 
                 path = f"/{endpoint}"
