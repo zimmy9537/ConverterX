@@ -1,5 +1,5 @@
 from constructs import Construct
-from aws_cdk import aws_apigatewayv2_alpha as apigw, aws_apigatewayv2_integrations_alpha as apigw_int
+from aws_cdk import aws_apigatewayv2 as apigw, aws_apigatewayv2_integrations as apigw_int
 from aws_cdk.aws_lambda import IFunction
 from .helper import ConstructHelper
 
@@ -20,5 +20,5 @@ class ApiGatewayConstruct(Construct):
                     path += "/{" + "/".join(route["path_params"]) + "}"
                 self.http_api.add_routes(
                     path=path,
-                    http_method=route["METHOD"],
+                    methods=[apigw.HttpMethod[route["METHOD"]]],
                     integration=integration)

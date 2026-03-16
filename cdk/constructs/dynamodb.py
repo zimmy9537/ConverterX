@@ -6,7 +6,7 @@ class DynamoDBConstruct(Construct):
     def __init__(self, scope: Construct, id: str) -> None:
         super().__init__(scope, id)
         helper = ConstructHelper()
-        for table_cfg in helper.read_config("dynamodb.json"):
+        for table_cfg in helper.read_config("dynamoDb.json"):
             partition_key = ddb.Attribute(name=table_cfg["partition_key"], type=ddb.AttributeType.STRING)
             sort_key = (ddb.Attribute(name=table_cfg["sort_key"], type=ddb.AttributeType.STRING) 
                        if table_cfg.get("sort_key") else None)
